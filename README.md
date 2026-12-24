@@ -1,28 +1,27 @@
 <div align="center">
 
-# SignBridge
+<a href="#-quick-start">
+  <img src="./docs/assets/banner.svg" alt="SignBridge — Real-Time Sign Language Dialect Translator" width="100%" />
+</a>
 
-### Real-Time Sign Language Dialect Translator & Bilingual Voice Engine
-
-*Deterministic computer vision, 21-point MediaPipe hand tracking, temporal consensus stabilization, and instant English & Marathi (`मराठी`) speech output.*
+<br />
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/MediaPipe-Tasks_Vision-00B0FF?style=flat-square&logo=google&logoColor=white" alt="MediaPipe" />
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=030712" alt="React 18" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Output-English_%7C_%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80-818CF8?style=flat-square" alt="Bilingual English and Marathi" />
-  <img src="https://img.shields.io/badge/Dialects-ASL_%E2%80%A2_ISL_%E2%80%A2_BSL-10B981?style=flat-square" alt="ASL ISL BSL" />
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/MediaPipe-21_Landmarks-0891B2?style=for-the-badge&logo=google&logoColor=white" alt="MediaPipe" />
+  <img src="https://img.shields.io/badge/React-18-0F172A?style=for-the-badge&logo=react&logoColor=22D3EE" alt="React 18" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Voice-EN_%7C_%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80-10B981?style=for-the-badge" alt="English and Marathi Voice" />
 </p>
 
 <p>
-  <a href="#-key-features">Features</a> &bull;
-  <a href="#-architecture-pipeline">Architecture</a> &bull;
-  <a href="#-quick-start">Quick Start</a> &bull;
-  <a href="#-supported-signs--honest-scope">Supported Signs</a> &bull;
-  <a href="#-api-reference">API Reference</a> &bull;
-  <a href="#-testing">Testing</a>
+  <a href="#-why-signbridge"><strong>Overview</strong></a> &nbsp;&bull;&nbsp;
+  <a href="#-architecture-pipeline"><strong>Pipeline</strong></a> &nbsp;&bull;&nbsp;
+  <a href="#-implemented-hand-poses"><strong>Live Signs</strong></a> &nbsp;&bull;&nbsp;
+  <a href="#-quick-start"><strong>Quick Start</strong></a> &nbsp;&bull;&nbsp;
+  <a href="#-api-reference"><strong>API</strong></a> &nbsp;&bull;&nbsp;
+  <a href="#-testing"><strong>Tests</strong></a>
 </p>
 
 </div>
@@ -31,96 +30,93 @@
 
 ## Why SignBridge?
 
-Sign language is **not universal** — regional dialects such as **ASL** (American), **ISL** (Indian), and **BSL** (British) vary in vocabulary and phrasing. **SignBridge** provides a transparent, real-time assistive vision foundation that converts live hand geometry into stabilized, spoken bilingual output (**English** and **Marathi / मराठी**).
+Sign language is **not universal** — regional dialects like **ASL** (American), **ISL** (Indian), and **BSL** (British) have distinct vocabularies and conventions. **SignBridge** is a real-time assistive computer vision app that transforms live hand geometry into stabilized, spoken bilingual output (**English** and **Marathi / मराठी**).
 
-> **Engineering Integrity First:** Unlike prototype apps that hardcode fake predictions or invent 99% accuracy claims, SignBridge strictly separates **hand landmark tracking** from **sign classification**, applies a **$\ge 0.75$ geometric confidence gate**, requires **12 consecutive frames** before confirming a gesture, and openly documents which signs require multi-modal ML video datasets.
+> **Zero Hype. Pure Engineering Integrity.**  
+> SignBridge never hardcodes fake predictions or invents 99% accuracy numbers. It strictly separates **21-point landmark tracking** from **sign classification**, enforces a **≥ 0.75 geometric fit gate**, confirms gestures only after **12 consecutive frames**, and explicitly documents which signs require multi-modal ML datasets.
 
 ---
 
-## Key Features
+## Highlights
 
-| Area | Highlights |
-|---|---|
-| **Real-Time Vision Engine** | MediaPipe Tasks `HandLandmarker` + OpenCV extracting **21 3D spatial hand landmarks** per hand with low-latency frame processing. |
-| **Scale-Invariant Rule Classifier** | Deterministic geometric scoring (pinch distances, finger curl/extension ratios, thumb spread) for **Okay**, **Hello**, **Yes**, and **No** with a strict **$\ge 0.75$** fit threshold. |
-| **Temporal Consensus & Anti-Spam** | **12-frame consecutive buffer** eliminates transitional jitter, paired with a **1.6-second cooldown** to prevent duplicate triggers on held poses. |
-| **Bilingual Output (`EN` + `मराठी`)** | Live switching between **English**, **Marathi (`मराठी`)**, or **side-by-side bilingual display**, mapped across **ASL / ISL / BSL** dialect catalogs. |
-| **Guarded Text-to-Speech** | Browser HTML5 Web Speech API (`en-US` & `mr-IN`) with mute/unmute, on-demand replay, duplicate suppression, speaking equalizer UI, and `Unknown` rejection. |
-| **Modern Studio Interface** | Obsidian-cyan glassmorphism UI built with React 18, Vite & Tailwind CSS v4 — featuring an **interactive 21-landmark SVG pose preview**, **glowing canvas bounding reticle**, **segmented 12-frame progress bar**, **session transcript copy/speak**, and **live catalog search**. |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎯 Real-Time 21-Point Tracking</h3>
+      MediaPipe Tasks <code>HandLandmarker</code> + OpenCV extract normalized &amp; pixel-mapped 3D hand coordinates rendered as a glowing skeletal overlay with a dynamic bounding reticle.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ Flicker-Free Stabilization</h3>
+      A <b>12-frame consensus buffer</b> eliminates transition noise while a <b>1.6-second cooldown</b> prevents repeated spam when holding the same gesture.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌐 Bilingual Speech (EN + मराठी)</h3>
+      Switch live between <b>English</b>, <b>Marathi (मराठी)</b>, or side-by-side output — complete with guarded Web Speech API synthesis (<code>en-US</code> &amp; <code>mr-IN</code>), mute, replay, and duplicate suppression.
+    </td>
+    <td width="50%" valign="top">
+      <h3>✨ Modern Vision Studio UI</h3>
+      Obsidian-cyan glassmorphism built with React 18 &amp; Tailwind CSS v4: interactive SVG pose preview, segmented 12-frame meter, 75% confidence gate marker, session transcript copy/speak, and searchable sign catalog.
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Architecture Pipeline
 
-```mermaid
-flowchart LR
-    A["Webcam Stream<br/>(Browser getUserMedia)"] -->|"320×240 JPEG<br/>Base64 @ ~11 FPS"| B["FastAPI Backend<br/>POST /api/recognize-frame"]
-    B --> C["OpenCV + MediaPipe<br/>HandLandmarker<br/>(21 3D Landmarks)"]
-    C --> D["Geometric Rule Engine<br/>(Scale-Invariant Fit ≥ 0.75)"]
-    D --> E["Temporal Stabilizer<br/>(12 Frames + 1.6s Cooldown)"]
-    E --> F["Bilingual Dialect Output<br/>ASL • ISL • BSL<br/>English & मराठी"]
-    F --> G["Glowing Canvas Overlay<br/>+ Web Speech API (TTS)<br/>+ Session History"]
-```
+<p align="center">
+  <img src="./docs/assets/pipeline.svg" alt="SignBridge 5-Stage Recognition Pipeline" width="100%" />
+</p>
 
-| Stage | Module | Responsibility |
+| Stage | Module | Role |
 |---|---|---|
-| **1. Detection** | [`backend/app/detection/hand_detection.py`](backend/app/detection/hand_detection.py) | Decodes frames via OpenCV and extracts normalized + pixel coordinates for 21 hand landmarks. |
-| **2. Recognition** | [`backend/app/recognition/gesture_recognition.py`](backend/app/recognition/gesture_recognition.py) | Computes scale-invariant geometric features and scores candidate poses against a `0.75` threshold. |
-| **3. Stabilization** | [`backend/app/recognition/gesture_recognition.py`](backend/app/recognition/gesture_recognition.py) | Enforces 12-frame consecutive consensus and a `1.6s` cooldown before emitting `is_new_event: true`. |
-| **4. Translation** | [`backend/app/translation/translator.py`](backend/app/translation/translator.py) | Normalizes sign tokens across regional dialects (`ASL`, `ISL`, `BSL`) and translates to English & Marathi (`मराठी`). |
-| **5. Studio UI** | [`frontend/src/pages/Translator.jsx`](frontend/src/pages/Translator.jsx) | Renders glowing skeletal overlays ([`LandmarkCanvas.jsx`](frontend/src/components/LandmarkCanvas.jsx)), consensus progress, transcript, and guarded TTS ([`speech.js`](frontend/src/utils/speech.js)). |
+| **01–02. Detection** | [`backend/app/detection/hand_detection.py`](backend/app/detection/hand_detection.py) | Decodes webcam JPEG frames via OpenCV and extracts 21 3D hand landmarks using MediaPipe Tasks. |
+| **03. Rule Engine** | [`backend/app/recognition/gesture_recognition.py`](backend/app/recognition/gesture_recognition.py) | Scores scale-invariant pinch distances, curl depths &amp; spread ratios with a `≥ 0.75` gate. |
+| **04. Stabilizer** | [`backend/app/recognition/gesture_recognition.py`](backend/app/recognition/gesture_recognition.py) | Requires `12` consecutive matching frames and enforces a `1.6s` cooldown per confirmed event. |
+| **05. Translation** | [`backend/app/translation/translator.py`](backend/app/translation/translator.py) | Maps tokens across `ASL` / `ISL` / `BSL` dialects into English &amp; Marathi (`मराठी`) text and speech. |
+| **Studio Frontend** | [`frontend/src/pages/Translator.jsx`](frontend/src/pages/Translator.jsx) | Renders [`LandmarkCanvas.jsx`](frontend/src/components/LandmarkCanvas.jsx), live telemetry, transcript strip, and guarded [`speech.js`](frontend/src/utils/speech.js). |
 
 ---
 
-## Supported Signs & Honest Scope
+## Implemented Hand Poses
 
-### Live Geometric Rule Recognizers (Implemented)
+<p align="center">
+  <img src="./docs/assets/poses.svg" alt="4 Implemented Hand Poses: Okay, Hello, Yes, No" width="100%" />
+</p>
 
-| Sign | Marathi (`मराठी`) | Geometric Rule | Reliability | Status |
-|---|---|---|---|---|
-| **Okay** | ठीक आहे | Thumb–index pinch circle (`< 0.32` norm. dist.) + middle, ring & pinky upright | High | Implemented |
-| **Hello** | नमस्कार | Open flat palm with all 5 fingers extended & thumb spread wide | High (static palm) | Implemented |
-| **Yes** | हो | Closed fist (4 fingers curled tightly, thumb folded across palm — S-handshape) | High (static fist) | Implemented |
-| **No** | नाही | 3-finger convergence (thumb, index & middle tips) + ring & pinky curled | Medium-High (static pinch) | Implemented |
-
-### Vocabulary Reserved for Future Multi-Modal ML Datasets
-
-| Sign | Marathi (`मराठी`) | Why Hand-Only Static Rules Are Not Used |
-|---|---|---|
-| **Thank You** | धन्यवाद | Starts at the chin/lips and moves forward; identical handshape to *Hello* without facial anchor context. |
-| **Help** | मला मदत हवी आहे | Requires two-handed spatial interaction modeling. |
-| **Please**, **Sorry**, **Goodbye**, **Name**, **How Are You** | कृपया, माफ करा, निरोप, नाव, तुम्ही कसे आहात | Cataloged with full bilingual translations in `/api/signs`; require temporal video datasets (e.g., MediaPipe Holistic + LSTM/Transformer) for reliable classification. |
+| Sign | Marathi | Method | Status |
+|---|---|---|---|
+| **Okay** | ठीक आहे | Thumb–index pinch circle (`< 0.32` norm. dist.) + 3 upright fingers | ✅ **Live Rule** |
+| **Hello** | नमस्कार | Open flat palm with all 5 fingers extended &amp; thumb spread wide | ✅ **Live Rule** *(static palm)* |
+| **Yes** | हो | Closed fist — 4 fingers curled, thumb folded across (S-handshape) | ✅ **Live Rule** *(static fist)* |
+| **No** | नाही | Thumb, index &amp; middle tips gathered; ring &amp; pinky curled | ✅ **Live Rule** *(static pinch)* |
+| **Thank You** | धन्यवाद | Starts at chin/lips (indistinguishable from *Hello* without face context) | ⏳ **Needs Dataset** |
+| **Help, Please, Sorry, Goodbye, Name, How Are You** | मला मदत हवी आहे, कृपया, माफ करा, निरोप, नाव, तुम्ही कसे आहात | Cataloged in bilingual dictionary for dialect mapping &amp; future holistic ML | ⏳ **Needs Dataset** |
 
 > **Scope Note:** Marathi (`मराठी`) support translates the **semantic output** of recognized signs into Marathi text and `mr-IN` speech. Native Marathi Sign Language (MSL) gesture recognition requires a dedicated regional video dataset.
 
 ---
 
-## Web Interface Overview
-
-1. **Overview (`Home`)** — Split hero with an **interactive 21-point SVG hand preview** (smoothly morphs between `Okay`, `Hello`, `Yes`, and `No`), live API health indicator, system threshold cards, and 4-stage pipeline flow.
-2. **Live Translator (`Translator`)** — Real-time webcam viewfinder with corner HUD brackets, glowing skeletal landmark overlay, round-trip latency meter (ms), segmented **12-frame consensus bar**, **confidence fit meter** (with 75% gate marker), `EN + मराठी` / `English` / `मराठी` switcher, animated speaking equalizer, session transcript strip (one-click Copy & Speak), quick pose guide, and timestamped history.
-3. **Supported Signs (`SupportedSigns`)** — Live catalog backed by `/api/signs` and `/api/glossary` with summary stats, real-time bilingual search (`English`, `मराठी`, category), dialect/status filter tabs with counts, loading skeletons, and offline fallback.
-4. **About (`About`)** — Visual inference flow diagram, side-by-side comparison of geometric rules vs. multi-modal ML datasets, engineering guardrails, and technology stack breakdown.
-
----
-
 ## Quick Start
 
-### Prerequisites
-- **Python 3.10+** (`py --version` or `python --version`)
-- **Node.js 18+** (`node -v` and `npm -v`)
-- A webcam and a modern browser (Chrome, Edge, or Firefox recommended for Web Speech API)
+> **Requires:** Python `3.10+` &nbsp;&bull;&nbsp; Node.js `18+` &nbsp;&bull;&nbsp; Webcam &amp; modern browser (Chrome / Edge / Firefox)
 
-### 1. Clone the Repository
+### 1. Clone the Repo
 
 ```bash
 git clone https://github.com/Samarth2803/SignBridge.git
 cd SignBridge
 ```
 
-### 2. Start the Backend (FastAPI)
+### 2. Run Backend (FastAPI)
 
-**Windows (PowerShell):**
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Windows (PowerShell)**
 ```powershell
 cd backend
 py -m venv .venv
@@ -129,11 +125,10 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-> If PowerShell blocks script activation, run once:
-> `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
-> *(Or in `cmd.exe`, use `.venv\Scripts\activate.bat`.)*
+</td>
+<td width="50%" valign="top">
 
-**macOS / Linux:**
+**macOS / Linux**
 ```bash
 cd backend
 python3 -m venv .venv
@@ -142,13 +137,13 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-- **API Base:** `http://127.0.0.1:8000`
-- **Swagger UI:** `http://127.0.0.1:8000/docs`
-- **ReDoc:** `http://127.0.0.1:8000/redoc`
+</td>
+</tr>
+</table>
 
-### 3. Start the Frontend (React + Vite)
+> API Docs: **Swagger** `http://127.0.0.1:8000/docs` &nbsp;&bull;&nbsp; **ReDoc** `http://127.0.0.1:8000/redoc`
 
-In a second terminal:
+### 3. Run Frontend (React + Vite)
 
 ```bash
 cd frontend
@@ -156,37 +151,32 @@ npm install
 npm run dev
 ```
 
-Open **`http://localhost:5173`** in your browser. Vite automatically proxies `/api/*` requests to `http://127.0.0.1:8000`.
-
-To compile the production bundle:
-```bash
-npm run build
-```
+Open **`http://localhost:5173`** — Vite automatically proxies `/api/*` to FastAPI on port `8000`.  
+To build for production: `npm run build`
 
 ---
 
 ## API Reference
 
-All endpoints are served under `/api` (current API version: `0.2.0`).
+Current API version: **`0.2.0`** &nbsp;&bull;&nbsp; Base prefix: **`/api`**
 
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Service health status, version, and module readiness. |
-| `GET` | `/api/signs` | Returns all **11** cataloged signs with bilingual `en`/`mr` translations. Supports optional `?dialect=ASL\|ISL\|BSL` query filter. |
-| `GET` | `/api/glossary` | Returns the documented recognition glossary and stabilization constants (`12` frames, `1.6s` cooldown, `0.75` threshold). |
-| `POST` | `/api/recognize-frame` | Accepts `{ "image": "data:image/jpeg;base64,...", "timestamp": 1735000000.0 }` and returns detected landmarks, raw prediction, and stabilized state. |
-| `POST` | `/api/stabilizer/reset` | Resets the consecutive frame buffer and cooldown tracker. |
+| `GET` | `/api/health` | Backend health check, version &amp; module readiness |
+| `GET` | `/api/signs` | Returns all **11** signs with bilingual `en`/`mr` translations (optional `?dialect=ASL\|ISL\|BSL`) |
+| `GET` | `/api/glossary` | Recognition glossary + stabilization rules (`12` frames, `1.6s`, `0.75`) |
+| `POST` | `/api/recognize-frame` | Processes base64 webcam frame → landmarks, raw prediction &amp; stabilized state |
+| `POST` | `/api/stabilizer/reset` | Resets the consecutive frame buffer and cooldown timer |
 
 <details>
-<summary><b>View sample JSON responses</b></summary>
+<summary><b>📦 Sample JSON Responses</b></summary>
 
-#### `GET /api/health`
 ```json
+// GET /api/health
 {
   "status": "ok",
   "service": "SignBridge - Sign Language Dialect Translator",
   "version": "0.2.0",
-  "timestamp": "2026-12-24T12:00:00+00:00",
   "modules": {
     "hand_detection": "ready (MediaPipe Tasks HandLandmarker)",
     "stabilization": "initialized",
@@ -196,8 +186,8 @@ All endpoints are served under `/api` (current API version: `0.2.0`).
 }
 ```
 
-#### `GET /api/signs`
 ```json
+// GET /api/signs
 {
   "total": 11,
   "labels": ["Hello", "Thank You", "Yes", "No", "Okay", "Please", "Help", "Goodbye", "Sorry", "Name", "How Are You"],
@@ -210,143 +200,94 @@ All endpoints are served under `/api` (current API version: `0.2.0`).
       "description": "Agreement / Approval gesture",
       "translations": { "en": "Okay", "mr": "ठीक आहे" }
     }
-  ],
-  "dialects": [
-    { "code": "ASL", "name": "American Sign Language" },
-    { "code": "ISL", "name": "Indian Sign Language" },
-    { "code": "BSL", "name": "British Sign Language" }
   ]
 }
 ```
+
 </details>
 
 ---
 
 ## Testing
 
-### Automated Suites (Offline / Headless)
+| Suite | Command |
+|---|---|
+| **Backend API** | `cd backend && python -m tests.test_api` |
+| **Hand Detection** | `cd backend && python -m tests.test_hand_detection` |
+| **Gesture &amp; Stabilizer** | `cd backend && python -m tests.test_gesture_recognition` |
+| **Frontend TTS Guards** | `cd frontend && node src/utils/speech.test.js` |
+| **CLI Webcam Demos** | `cd backend && python hand_detection.py` &nbsp;/&nbsp; `python gesture_recognition.py` |
 
-**Backend:**
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-python -m tests.test_api
-python -m tests.test_hand_detection
-python -m tests.test_gesture_recognition
-```
-
-**Frontend (Text-to-Speech guards):**
-```bash
-cd frontend
-node src/utils/speech.test.js
-```
-
-### Standalone CLI Webcam Runners
-
-Test vision modules directly with an OpenCV window (press `q` or `ESC` to quit):
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-
-# 21-landmark hand tracking + FPS overlay
-python hand_detection.py
-
-# Raw vs. stabilized gesture recognition (X/12 frames + cooldown)
-python gesture_recognition.py
-```
-
----
-
-## Repository Structure
-
-<details>
-<summary><b>Expand full directory tree</b></summary>
-
-```text
-SignBridge/
-├── .gitignore
-├── README.md
-├── backend/
-│   ├── hand_detection.py              # Standalone CLI runner for hand detection
-│   ├── gesture_recognition.py         # Standalone CLI runner for gesture recognition
-│   ├── requirements.txt
-│   ├── app/
-│   │   ├── main.py                    # FastAPI app entrypoint & CORS config
-│   │   ├── api/routes.py              # /health, /signs, /glossary, /recognize-frame, /stabilizer/reset
-│   │   ├── core/config.py             # Dialects, languages, and 11-sign bilingual catalog
-│   │   ├── detection/hand_detection.py# MediaPipe Tasks HandLandmarker & OpenCV engine
-│   │   ├── models/hand_landmarker.task# MediaPipe Tasks model asset
-│   │   ├── recognition/gesture_recognition.py  # Scale-invariant rules & 12-frame stabilizer
-│   │   ├── stabilization/stabilizer.py# Temporal smoothing & jitter reduction
-│   │   └── translation/translator.py  # Dialect mapping & EN/MR dictionary
-│   └── tests/
-│       ├── test_api.py
-│       ├── test_hand_detection.py
-│       └── test_gesture_recognition.py
-└── frontend/
-    ├── index.html                     # Fonts & metadata
-    ├── package.json
-    ├── vite.config.js                 # Vite dev server + /api proxy
-    └── src/
-        ├── main.jsx
-        ├── index.css                  # Tailwind v4 @theme tokens, glass UI & animations
-        ├── App.jsx                    # Shell, aurora backdrop, health polling & footer
-        ├── components/
-        │   ├── Navbar.jsx             # SVG brand logo, pill nav & API status indicator
-        │   ├── HeroHandPreview.jsx    # Interactive 21-landmark SVG pose switcher
-        │   └── LandmarkCanvas.jsx     # Glowing canvas overlay + bounding reticle
-        ├── hooks/useTextToSpeech.js
-        ├── pages/
-        │   ├── Home.jsx
-        │   ├── Translator.jsx
-        │   ├── SupportedSigns.jsx
-        │   └── About.jsx
-        └── utils/
-            ├── signMeta.js            # Canonical bilingual fallback & pose guide metadata
-            ├── speech.js              # Guarded Web Speech API service (en-US / mr-IN)
-            └── speech.test.js         # Automated TTS unit tests
-```
-</details>
+*(Activate your Python `.venv` first; on Windows PowerShell, use `;` instead of `&&`.)*
 
 ---
 
 ## Roadmap
 
-- [ ] **Multi-Modal Holistic Tracking** — Add MediaPipe Holistic (face + pose + hands) to enable facial-anchor signs like *Thank You*.
-- [ ] **Temporal Sequence Models** — Train LSTM / Transformer classifiers on labeled video datasets for continuous waving, nodding, and snapping gestures.
-- [ ] **Two-Handed Interaction** — Support multi-hand signs (*Help*, *Name*) and empirical cross-subject evaluation benchmarks.
-- [ ] **Regional Sign Datasets** — Expand native dialect recognition across ASL, ISL, BSL, and regional Indian sign variants.
+- [ ] **MediaPipe Holistic** — Add facial &amp; body anchors to unlock signs like *Thank You*.
+- [ ] **Temporal Deep Learning** — Train LSTM / Transformer models on labeled video sequences for continuous waving, nodding &amp; snapping.
+- [ ] **Two-Handed Signs** — Multi-hand spatial modeling for *Help*, *Name*, and cross-subject accuracy benchmarks.
+- [ ] **Native Regional Datasets** — Expand dedicated sign recognition across ASL, ISL, BSL &amp; regional Indian variants.
 
 ---
 
 <details>
-<summary><b>College Viva Presentation Guide (3-Minute Walkthrough & Q&A)</b></summary>
+<summary><b>🗂️ Repository Structure</b></summary>
 
-### 1. Problem & Philosophy (45 sec)
-> *"SignBridge bridges sign language dialect differences while keeping strict engineering honesty. Rather than inventing 99% accuracy numbers or hardcoding fake predictions, it separates 21-point hand tracking from classification, enforces a `≥ 0.75` geometric fit gate, and requires 12 consecutive frames before confirming and speaking a sign in English or Marathi."*
+```text
+SignBridge/
+├── docs/assets/
+│   ├── banner.svg                     # README hero banner
+│   ├── pipeline.svg                   # 5-stage pipeline graphic
+│   └── poses.svg                      # 4 implemented hand-pose cards
+├── backend/
+│   ├── hand_detection.py              # Standalone CLI webcam tracker
+│   ├── gesture_recognition.py         # Standalone CLI gesture recognizer
+│   ├── requirements.txt
+│   ├── app/
+│   │   ├── main.py                    # FastAPI app & CORS
+│   │   ├── api/routes.py              # API endpoints
+│   │   ├── core/config.py             # Dialects, languages & 11-sign catalog
+│   │   ├── detection/hand_detection.py# MediaPipe HandLandmarker + OpenCV
+│   │   ├── models/hand_landmarker.task# MediaPipe model asset
+│   │   ├── recognition/gesture_recognition.py # Rules + 12-frame stabilizer
+│   │   ├── stabilization/stabilizer.py# Temporal smoothing
+│   │   └── translation/translator.py  # Dialect & EN/MR dictionary
+│   └── tests/                         # Automated offline test suites
+└── frontend/
+    ├── index.html                     # Fonts & metadata
+    ├── package.json
+    ├── vite.config.js                 # Vite proxy (/api -> :8000)
+    └── src/
+        ├── index.css                  # Tailwind v4 @theme tokens & animations
+        ├── App.jsx                    # Shell, aurora backdrop & health polling
+        ├── components/                # Navbar, HeroHandPreview, LandmarkCanvas
+        ├── hooks/useTextToSpeech.js
+        ├── pages/                     # Home, Translator, SupportedSigns, About
+        └── utils/                     # signMeta.js, speech.js, speech.test.js
+```
 
-### 2. Live Demo Flow (90 sec)
-1. **Overview (`http://localhost:5173`)**: Cycle the **Interactive Pose Preview** (`Okay`, `Hello`, `Yes`, `No`) and highlight the live green **API Online** pill.
-2. **Live Translator**: Click **Start Camera** and show the glowing 21-landmark overlay + bounding reticle.
-3. **12-Frame Stabilization**: Hold **Okay** — watch the segmented bar reach `12/12`, trigger the confirmation flash, and speak *"Okay"* (or switch to `मराठी` to show **ठीक आहे**).
-4. **Anti-Repeat Cooldown**: Keep holding the pose — confirm speech does **not** loop continuously (`1.6s` cooldown + duplicate suppression).
-5. **Safe Unknown Rejection**: Make an ambiguous hand shape — verify no false word or audio fires.
-6. **Controls & Cleanup**: Test **Mute**, **Replay**, **Copy/Speak Transcript**, **Clear History**, then click **Stop Camera** to verify immediate webcam release.
+</details>
 
-### 3. Likely Viva Q&A
-- **Q: Why isn't "Thank you" implemented with static rules?**  
-  *A:* It starts at the chin/lips and shares an open-palm shape with *Hello*. Without face landmarks and forward motion tracking, hand-only rules create false positives.
-- **Q: Why require 12 consecutive frames?**  
-  *A:* Webcam feeds have transitional noise and landmark jitter between poses. A 12-frame consensus filter prevents flickering false triggers.
-- **Q: How are duplicate spoken outputs prevented?**  
-  *A:* Both the backend (`1.6s` cooldown + `is_new_event` flag) and the frontend `TextToSpeechService` suppress repeat utterances while a pose is held.
+<details>
+<summary><b>🎓 3-Minute College Viva Demo &amp; Q&amp;A</b></summary>
+
+1. **Opening (45s):** Explain why regional sign dialects differ and why SignBridge prioritizes honest engineering (separating 21-point tracking from classification, `≥ 0.75` gate, `12-frame` buffer, no fake accuracy claims).
+2. **Overview (`localhost:5173`):** Cycle the **Interactive Pose Preview** (`Okay`, `Hello`, `Yes`, `No`) and show the pulsing **API Online** pill.
+3. **Live Translator:** Start webcam → show glowing skeleton &amp; bounding reticle → hold **Okay** until `12/12` confirms and speaks *"Okay"* → toggle **मराठी** to show **ठीक आहे**.
+4. **Guards:** Hold the pose to prove speech does not loop (`1.6s` cooldown), show an ambiguous hand pose to prove `Unknown` is never spoken, test **Mute / Replay / Clear**, then stop camera cleanly.
+
+**Likely Q&amp;A:**
+- *Why isn't "Thank you" implemented?* — It originates at the chin and shares an open-palm shape with *Hello*; without face anchors and motion tracking it causes false positives.
+- *Why 12 consecutive frames?* — Filters out transition noise and landmark jitter between poses.
+- *How are repeat utterances prevented?* — Backend `1.6s` cooldown + `is_new_event` flag, paired with frontend `TextToSpeechService` duplicate suppression.
+
 </details>
 
 ---
 
 <div align="center">
 
-Built as an assistive computer vision project by **[Samarth Powar](https://github.com/Samarth2803)**
+<sub>Built with care as an assistive computer vision project by <a href="https://github.com/Samarth2803"><strong>Samarth Powar</strong></a></sub>
 
 </div>
