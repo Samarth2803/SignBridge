@@ -1,8 +1,8 @@
 /**
  * Web Speech API text-to-speech utility for SignBridge.
  *
- * Provides feature detection, speech synthesis, queue cancellation,
- * and state guards to prevent repeated speech on held gestures.
+ * Provides feature detection, speech synthesis, voice/rate selection,
+ * queue cancellation, and state guards to prevent repeated speech on held gestures.
  */
 
 export class TextToSpeechService {
@@ -16,11 +16,37 @@ export class TextToSpeechService {
     this.isSpeaking = false
     this.lastSpokenText = null
     this.lastSpokenTime = 0
+    this.rate = 1.0
+    this.selectedVoiceURI = null
     this.listeners = new Set()
   }
 
+  getVoices() {
+    if (!this.isSupported || typeof window.speechSynthesis.getVoices !== 'function') {
+      return []
+    }
+    try {
+      return window.speechSynthesis.getVoices() || []
+    } catch {
+      return []
+    }
+  }
+
+  setRate(rate) {
+    const num = Number(rate)
+    if (!Number.isNaN(num)) {
+      this.rate = Math.min(1.5, Math.max(0.6, num))
+      this.notify()
+    }
+  }
+
+  setVoiceURI(voiceURI) {
+    this.selectedVoiceURI = voiceURI || null
+    this.notify()
+  }
+
   /**
-   * Subscribe to speech state changes (e.g. isSpeaking, isMuted).
+   * Subscribe to speech state changes (e.g. isSpeaking, isMuted, rate).
    */
   subscribe(callback) {
     this.listeners.add(callback)
@@ -34,6 +60,8 @@ export class TextToSpeechService {
         isMuted: this.isMuted,
         isSpeaking: this.isSpeaking,
         lastSpokenText: this.lastSpokenText,
+        rate: this.rate,
+        selectedVoiceURI: this.selectedVoiceURI,
       })
     )
   }
@@ -102,9 +130,22 @@ export class TextToSpeechService {
       window.speechSynthesis.cancel()
 
       const utterance = new SpeechSynthesisUtterance(cleanText)
-      utterance.lang = lang || 'en-US'
-      utterance.rate = 1.0
+      const targetLang = lang || 'en-US'
+      utterance.lang = targetLang
+      utterance.rate = this.rate
       utterance.pitch = 1.0
+
+      // Match explicitly chosen voice or best matching locale voice when available
+      const voices = this.getVoices()
+      if (voices.length > 0) {
+        const chosen =
+          (this.selectedVoiceURI && voices.find((v) => v.voiceURI === this.selectedVoiceURI)) ||
+          voices.find((v) => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(targetLang.slice(0, 2).toLowerCase()))
+        if (chosen) {
+          utterance.voice = chosen
+        }
+      }
 
       utterance.onstart = () => {
         this.isSpeaking = true

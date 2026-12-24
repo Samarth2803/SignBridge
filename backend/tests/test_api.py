@@ -1,7 +1,12 @@
 """Basic automated tests for SignBridge API endpoints and module architecture."""
 
 import asyncio
-from app.api.routes import health_check, get_supported_signs
+from app.api.routes import (
+    health_check,
+    get_supported_signs,
+    get_metrics,
+    translate_gesture,
+)
 from app.detection.detector import HandDetector
 from app.stabilization.stabilizer import LandmarkStabilizer
 from app.recognition.recognizer import GestureRecognizer
@@ -24,6 +29,7 @@ def test_signs_endpoint():
     assert len(res["labels"]) == res["total"]
     assert "Hello" in res["labels"]
     assert len(res["dialects"]) >= 3
+    assert "languages" in res
 
 
 def test_signs_dialect_filter():
@@ -31,6 +37,35 @@ def test_signs_dialect_filter():
     assert res_asl["total"] > 0
     for sign in res_asl["signs"]:
         assert "ASL" in sign["supported_dialects"]
+
+
+def test_translate_endpoint():
+    res_en = asyncio.run(
+        translate_gesture(gesture="Okay", language="en", source_dialect="ASL", target_dialect="ISL")
+    )
+    assert res_en["is_translated"] is True
+    assert res_en["english_text"] == "Okay"
+    assert res_en["marathi_text"] == "ठीक आहे"
+    assert res_en["text"] == "Okay"
+    assert res_en["dialect"]["source_dialect"] == "ASL"
+    assert res_en["dialect"]["target_dialect"] == "ISL"
+
+    res_mr = asyncio.run(
+        translate_gesture(gesture="Hello", language="mr", source_dialect="ASL", target_dialect="BSL")
+    )
+    assert res_mr["text"] == "नमस्कार"
+
+    res_unk = asyncio.run(
+        translate_gesture(gesture="Unknown", language="en", source_dialect="ASL", target_dialect="ISL")
+    )
+    assert res_unk["is_translated"] is False
+
+
+def test_metrics_endpoint():
+    res = asyncio.run(get_metrics())
+    assert res["uptime_seconds"] >= 0
+    assert isinstance(res["frames_processed"], int)
+    assert isinstance(res["confirmed_events"], int)
 
 
 def test_module_interfaces():
@@ -77,17 +112,22 @@ def test_recognize_frame_endpoint():
     _, buffer = cv2.imencode(".jpg", blank)
     b64_str = "data:image/jpeg;base64," + base64.b64encode(buffer).decode("utf-8")
 
-    req = FrameRequest(image=b64_str, timestamp=100.0)
+    req = FrameRequest(image=b64_str, timestamp=100.0, language="mr")
     res = asyncio.run(recognize_frame(req))
     assert res["success"] is True
     assert res["detected"] is False
     assert res["stabilized"]["gesture"] == "Unknown"
+    assert "translation" in res
+    assert "inference_ms" in res
+    assert res["translation"]["language"] == "mr"
 
 
 if __name__ == "__main__":
     test_health_endpoint()
     test_signs_endpoint()
     test_signs_dialect_filter()
+    test_translate_endpoint()
+    test_metrics_endpoint()
     test_module_interfaces()
     test_glossary_endpoint()
     test_recognize_frame_endpoint()

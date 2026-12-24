@@ -1,10 +1,20 @@
 """Main FastAPI application entry point for SignBridge."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.api.routes import router as api_router
+from app.api.routes import router as api_router, warmup_detector
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Pre-warm MediaPipe HandLandmarker so the first webcam frame responds instantly
+    warmup_detector()
+    yield
+
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -12,6 +22,7 @@ app = FastAPI(
     description=settings.DESCRIPTION,
     docs_url="/docs",
     redoc_url="/redoc",
+    lifespan=lifespan,
 )
 
 # Enable CORS for local frontend communication (React + Vite dev server)
@@ -41,4 +52,6 @@ async def root():
         "documentation": "/docs",
         "health_endpoint": f"{settings.API_PREFIX}/health",
         "signs_endpoint": f"{settings.API_PREFIX}/signs",
+        "translate_endpoint": f"{settings.API_PREFIX}/translate",
+        "metrics_endpoint": f"{settings.API_PREFIX}/metrics",
     }
